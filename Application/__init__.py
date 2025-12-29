@@ -1,8 +1,8 @@
-from flask import Flask
+from flask import Flask, render_template
 from .Module1 import Add
 
 app = Flask(__name__)
 
-@app.route("/")
+@app.route("/ContactUs", methods=["GET"])
 def hello_world():
-    return "Hello, the output of Add() is: {}".format(Add())
+    return  render_template("ContactUs.html")
